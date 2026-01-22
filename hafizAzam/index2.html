@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body align="center">
+    <h1 id="h1">05:00</h1>
+    <button onclick="startTimer()">CountDown Start</button>
+
+    <script>
+        var min = 5;
+        var sec = 59;
+
+        var countDown = document.getElementById("h1");
+
+        function timer() {
+            sec--;
+            countDown.innerHTML = min + " : " + sec;
+
+            if (sec <= 50) {
+                min--;
+                sec = 0;
+                countDown.innerHTML = min + " : " + sec;
+            }
+        }
+
+        function startTimer() {
+            setInterval(timer, 1000)
+        }
+
+        // console.log(countDown)
+    </script>
+</body>
+
+</html>

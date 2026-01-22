@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .main {
+            height: 100vh;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .bar {
+            height: 10px;
+            border: 2px solid black;
+        }
+
+        .bar2 {
+            width: 40px;
+            border: 2px solid black;
+            margin-bottom: 20px;
+
+        }
+
+        .main-inner {
+            display: flex;
+            justify-content: space-evenly;
+            gap: 10px;
+            border: 3px solid black;
+            border-top: 3px solid rgb(59, 53, 53);
+            padding: 10px 40px;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="main">
+        <div class="main-inner">
+            <p id="min">00</p>
+            <p id="sec">00</p>
+            <p id="mSec">00</p>
+        </div>
+        <div class="bar"></div>
+        <div class="bar2"></div>
+        <div class="buttons-container">
+            <button onclick="stratStopWatch()">start</button>
+            <button onclick="stopTimer()">stop</button>
+            <button onclick="relodTimer()">reset</button>
+        </div>
+    </div>
+    <script>
+        var minTag = document.getElementById("min");
+        var secTag = document.getElementById("sec");
+        var mSecTag = document.getElementById("mSec");
+
+        var interval;
+
+        var miliSec = 0;
+        var sec = 0;
+        var min = 0;
+
+        function startTimer() {
+            miliSec++;
+            mSecTag.innerHTML = miliSec;
+
+            if (miliSec >= 100) {
+                miliSec = 0;
+                sec++;
+                secTag.innerHTML = sec;
+            } else if (sec >= 60) {
+                sec = 0;
+                min++;
+                minTag.innerHTML = min;
+            }
+        }
+
+        function stratStopWatch() {
+            interval = setInterval(startTimer, 10)
+        }
+
+        function stopTimer() {
+            clearInterval(interval)
+        }
+
+        function relodTimer() {
+            window.location.reload()
+        }
+        // console.log(miliSec);
+    </script>
+</body>
+
+</html>
